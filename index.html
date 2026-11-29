@@ -262,9 +262,131 @@ details p{color:var(--mute);margin-top:10px}
 .final .sec{color:#fff;border-color:#3a3940}
 footer{padding:36px max(5vw,18px);text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 [hidden]{display:none!important}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* ===== MOTION: "the lead signal" — red pulses, rising words, a receipt that prints ===== */
+:root{interpolate-size:allow-keywords}
+.rv{opacity:0;transform:translateY(30px) scale(.985);filter:blur(6px);transition:opacity .8s var(--d,0s),transform .9s cubic-bezier(.2,.75,.15,1) var(--d,0s),filter .8s var(--d,0s),translate .35s,box-shadow .35s,border-color .35s}
+.rv.in{opacity:1;transform:none;filter:none}
+/* scroll progress + nav */
+nav{transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+nav.up{transform:translateY(-100%)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
+.navl a{position:relative;transition:color .25s}
+.navl a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.75,.15,1)}
+.navl a.act{color:var(--ink)}.navl a.act::after,.navl a:hover::after{transform:scaleX(1)}
+/* signal dot on every label */
+.kick{display:inline-flex;align-items:center;gap:10px}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none;animation:ping 2.2s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,19,15,.55)}80%,100%{box-shadow:0 0 0 12px rgba(232,19,15,0)}}
+/* split words */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em}
+.wd>i{display:inline-block;font-style:inherit;transition:transform 1s cubic-bezier(.2,.8,.1,1) var(--wd,0s)}
+/* buttons: shine + magnetic */
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s,translate .35s cubic-bezier(.2,.75,.15,1)}
+.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s 2s ease-in-out infinite}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.pri:hover{box-shadow:0 14px 34px rgba(232,19,15,.38)}
+/* hero stage */
+header.band{position:relative;isolation:isolate;overflow:hidden}
+header.band::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask:radial-gradient(70% 70% at 72% 45%,#000 10%,transparent 75%);mask:radial-gradient(70% 70% at 72% 45%,#000 10%,transparent 75%)}
+header.band::after{content:"";position:absolute;z-index:-1;width:560px;height:560px;left:calc(var(--hx,70%) - 280px);top:calc(var(--hy,45%) - 280px);border-radius:50%;background:radial-gradient(circle,rgba(232,19,15,.13),transparent 65%);transition:left .6s cubic-bezier(.2,.75,.15,1),top .6s cubic-bezier(.2,.75,.15,1);pointer-events:none}
+.hero h1 em{position:relative;display:inline-block;white-space:nowrap}
+.swoosh{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em;overflow:visible;pointer-events:none}
+.swoosh path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240}
+.ready .swoosh path{transition:stroke-dashoffset 1s 1.15s cubic-bezier(.6,0,.2,1);stroke-dashoffset:0}
+.shot{z-index:0;translate:0 calc(var(--sy,0) * -1px)}
+.phone{transition:transform .5s cubic-bezier(.2,.75,.15,1);transform:perspective(1100px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.toast{translate:calc(var(--px,0) * -22px) calc(var(--py,0) * -16px)}
+.tag{translate:calc(var(--px,0) * 18px) calc(var(--py,0) * 14px);transition:translate .5s cubic-bezier(.2,.75,.15,1)}
+.rings{position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;translate:-50% -50%;z-index:-1;pointer-events:none}
+.rings i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(232,19,15,.35);opacity:0;animation:ring 4.8s cubic-bezier(.2,.6,.3,1) infinite}
+.rings i:nth-child(2){animation-delay:1.6s}.rings i:nth-child(3){animation-delay:3.2s}
+@keyframes ring{0%{transform:scale(.35);opacity:0}15%{opacity:1}100%{transform:scale(1.05);opacity:0}}
+/* tape marquee */
+.tw{position:relative;z-index:2;overflow:hidden;padding:34px 0;margin:-34px 0}
+.tape{position:relative;z-index:2;background:#111114;color:#fff;padding:18px 0;rotate:-1.6deg;margin:0 -3vw;box-shadow:0 18px 40px rgba(0,0,0,.14);overflow:hidden}
+:root[data-theme=dark] .tape{background:#232227}
+.tape.red{background:var(--red);rotate:1.4deg}
+.tape .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.tape.red .tr{animation-direction:reverse;animation-duration:44s}
+.tape:hover .tr{animation-play-state:paused}
+.tape span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font:800 clamp(18px,2.2vw,26px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.tape span::after{content:"✦";color:var(--red);font-size:.8em}
+.tape.red span::after{color:#111114}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* card spotlight + lift */
+.fx{position:relative;isolation:isolate}
+.fx::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(232,19,15,.10),transparent 60%);opacity:0;transition:opacity .35s}
+@media(hover:hover){.fx:hover::before{opacity:1}.fx.in:hover{translate:0 -5px;border-color:color-mix(in srgb,var(--red) 35%,var(--line));box-shadow:0 22px 50px rgba(20,10,10,.10)}}
+/* why: lines draw */
+.why>div{border-top:0;position:relative}
+.why>div::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.6,0,.2,1) calc(var(--d,0s) + .2s)}
+.why>div.in::after{transform:scaleX(1)}
+.why>div::before{content:"";position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red);transition:left 1.1s cubic-bezier(.6,0,.2,1) calc(var(--d,0s) + .2s)}
+.why>div.in::before{left:calc(100% - 8px)}
+/* faq smooth open */
+details::details-content{block-size:0;overflow:hidden;transition:block-size .4s cubic-bezier(.2,.75,.15,1),content-visibility .4s allow-discrete}
+details[open]::details-content{block-size:auto}
+/* final CTA glow */
+.final{position:relative;overflow:hidden;isolation:isolate}
+.final>*{position:relative;z-index:1}
+.final .rings{position:absolute;top:50%;width:min(900px,160%);z-index:-1}
+.final .rings{z-index:0}
+.final .rings i{border-color:rgba(232,19,15,.4)}
+.final::before{content:"";position:absolute;inset:-40%;z-index:-2;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(232,19,15,.28) 80%,transparent 90%);animation:spin 9s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.final::after{content:"";position:absolute;inset:2px;border-radius:26px;background:inherit;z-index:-1;background:#111114}
+:root[data-theme=dark] .final::after{background:#1d1c20}
+
+/* entrance choreography (only when motion is welcome) */
+@media(prefers-reduced-motion:no-preference){
+ .wd>i{transform:translateY(110%) rotate(4deg)}
+ .in .wd>i,.ready .hero .wd>i{transform:none}
+ .hero>div:first-child>:not(h1){opacity:0;transform:translateY(22px)}
+ .ready .hero>div:first-child>:not(h1){opacity:1;transform:none;transition:opacity .9s var(--hd),transform 1s cubic-bezier(.2,.75,.15,1) var(--hd)}
+ .shot{opacity:0}
+ .ready .shot{opacity:1;animation:phoneIn 1.3s .35s cubic-bezier(.2,.75,.15,1) both,float 7s 1.8s ease-in-out infinite}
+ @keyframes phoneIn{from{opacity:0;transform:translateY(80px) rotate(6deg) scale(.92)}to{opacity:1;transform:none}}
+ @keyframes float{50%{transform:translateY(-12px)}}
+ .ticks li{opacity:0;transform:translateX(-14px);transition:opacity .6s,transform .7s cubic-bezier(.2,.75,.15,1)}
+ .ready .ticks li{opacity:1;transform:none}
+ .ticks li:nth-child(1){transition-delay:.9s}.ticks li:nth-child(2){transition-delay:1s}.ticks li:nth-child(3){transition-delay:1.1s}.ticks li:nth-child(4){transition-delay:1.2s}
+ /* receipt prints line by line */
+ .bill .row,.bill .tot,.bill .offer,.bill>h3,.bill>.fine{opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.75,.15,1)}
+ .bill.in .row,.bill.in .tot,.bill.in .offer,.bill.in>h3,.bill.in>.fine{opacity:1;transform:none}
+ .bill.in>h3{transition-delay:.25s}.bill.in .row:nth-of-type(1){transition-delay:.45s}.bill.in .row:nth-of-type(2){transition-delay:.65s}.bill.in .row:nth-of-type(3){transition-delay:.85s}.bill.in .row:nth-of-type(4){transition-delay:1s}.bill.in .tot{transition-delay:1.15s}.bill.in .offer,.bill.in>.fine{transition-delay:1.5s}
+ .bill s{position:relative;text-decoration:none}
+ .bill s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s 1.3s cubic-bezier(.6,0,.2,1)}
+ .bill.in s::after{transform:scaleX(1)}
+ .bill .free{display:inline-block;transform:scale(0) rotate(-20deg);transition:transform .5s 1.65s cubic-bezier(.3,1.6,.5,1)}
+ .bill.in .free{transform:none}
+ .offer{animation:breathe 2.6s 2.4s ease-in-out infinite}
+ @keyframes breathe{50%{box-shadow:0 0 0 6px rgba(232,19,15,.12)}}
+ /* comparison table rows slide in, ours shines */
+ .opt tbody tr{opacity:0;transform:translateX(-18px);transition:opacity .5s,transform .7s cubic-bezier(.2,.75,.15,1)}
+ .opt.in tbody tr{opacity:1;transform:none}
+ .opt.in tbody tr:nth-child(2){transition-delay:.15s}.opt.in tbody tr:nth-child(3){transition-delay:.3s}.opt.in tbody tr:nth-child(4){transition-delay:.6s}
+ .opt .us td{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:300% 100%;background-repeat:no-repeat;background-position:120% 0}
+ .opt.in .us td{animation:sheen 1.4s 1.2s ease-in-out both}
+ @keyframes sheen{to{background-position:-60% 0}}
+ /* CRM mocks come alive */
+ .cc .nt,.cc .wa,.cc .st2{opacity:0;transform:translateY(-18px) scale(.96)}
+ .cc.in .nt,.cc.in .wa,.cc.in .st2{animation:pop .7s calc(var(--d,0s) + .45s) cubic-bezier(.3,1.4,.5,1) both}
+ @keyframes pop{to{opacity:1;transform:none}}
+ .chips2 span{transition:background .3s,border-color .3s,color .3s,transform .3s}
+ .chips2 .on{transform:scale(1.04)}
+ /* steps: screens wipe up, badges pop */
+ .st .im img{clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1) calc(var(--d,0s) + .15s),transform 1.4s cubic-bezier(.2,.75,.15,1) calc(var(--d,0s) + .15s)}
+ .st.in .im img{clip-path:inset(0);transform:none}
+ .st h3::before{transform:scale(0);transition:transform .5s calc(var(--d,0s) + .8s) cubic-bezier(.3,1.6,.5,1)}
+ .st.in h3::before{transform:none}
+ /* features: icons ping */
+ .ft.in .ic{animation:icp 1s calc(var(--d,0s) + .3s) both}
+ @keyframes icp{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.12)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+ .prob .ic,.ans .ic{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+ .fx:hover .ic{transform:rotate(-8deg) scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}.rings,.pri::after{display:none}.tape .tr{flex-wrap:wrap;width:auto}}
 </style>
 </head>
 <body>
@@ -282,11 +404,13 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--mute);font-size:
 <p class="fine">WhatsApp: +91 99855 85558</p>
 </div>
 <div class="shot" aria-hidden="true">
+<div class="rings"><i></i><i></i><i></i></div>
 <div class="phone"><div class="scr" id="heroScr"></div></div>
 <div class="toast" id="toast"><img src="img/app-icon.svg" alt=""><div><b id="toastName">New lead · Sneha Reddy</b><small>Green Meadows · just now</small></div></div>
 <div class="tag">Your first campaign<b>₹1,050</b>all-in, offer price</div>
 </div>
 </div></header>
+<div class="tw"><div class="tape" aria-hidden="true"><div class="tr"><span>Meta ads + CRM in a single app</span><span>Start from ₹1,000</span><span>Leads on your phone instantly</span><span>Friday follow-up reminders</span><span>One-tap WhatsApp share</span><span>AI reads your brochure</span><span>OTP-verified leads</span><span>LEADer by Digital Win</span><span>Meta ads + CRM in a single app</span><span>Start from ₹1,000</span><span>Leads on your phone instantly</span><span>Friday follow-up reminders</span><span>One-tap WhatsApp share</span><span>AI reads your brochure</span><span>OTP-verified leads</span><span>LEADer by Digital Win</span><span>Meta ads + CRM in a single app</span><span>Start from ₹1,000</span><span>Leads on your phone instantly</span><span>Friday follow-up reminders</span><span>One-tap WhatsApp share</span><span>AI reads your brochure</span><span>OTP-verified leads</span><span>LEADer by Digital Win</span><span>Meta ads + CRM in a single app</span><span>Start from ₹1,000</span><span>Leads on your phone instantly</span><span>Friday follow-up reminders</span><span>One-tap WhatsApp share</span><span>AI reads your brochure</span><span>OTP-verified leads</span><span>LEADer by Digital Win</span></div></div></div>
 
 <section class="band alt" id="problem"><div class="wrap">
 <div class="narrow rv"><span class="kick">The problem</span><h2>Getting leads shouldn't cost more than the leads are worth</h2>
@@ -326,20 +450,21 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--mute);font-size:
 <div class="narrow rv"><span class="kick">Meta ads + CRM in a single app</span><h2>The ad brings the lead. LEADer helps you close it.</h2>
 <p class="lead">Most agents lose buyers after the first call. LEADer keeps every lead, every call outcome and every follow-up in the same app that runs your ads.</p></div>
 <div class="crm">
-<div class="cc rv"><div class="mock">
+<div class="cc rv fx"><div class="mock">
 <div class="nt"><img src="img/app-icon.svg" alt=""><div><b>Friday follow-ups: 6 leads waiting</b><small>2 expected site visits · 3 interested · 1 to call back. Plan your weekend site visits and calls.</small></div><span>9:00 AM</span></div></div>
 <h3>Friday morning follow-up reminder</h3><p>Every Friday at 9 AM, LEADer reminds you which leads expect a site visit, showed interest or asked for a call back, so weekend site visits are planned before Saturday.</p></div>
-<div class="cc rv"><div class="mock">
+<div class="cc rv fx"><div class="mock">
 <div class="wa"><b>🏡 Green Meadows</b>Open plots · Shankarpally, Hyderabad<br>Starting ₹18,999 / sq yd · HMDA &amp; RERA approved<br><span class="lk">Project page with ad picture ↗</span><br>– Ravi Kumar · 📞 +91 98765 43210</div>
 <div class="wab">Sent with one tap from LEADer</div></div>
 <h3>Single-click WhatsApp details share</h3><p>Tap WhatsApp on any lead and your project details, your ad picture and your name and number go in one message. No copying, no typing.</p></div>
-<div class="cc rv"><div class="mock">
+<div class="cc rv fx"><div class="mock">
 <div class="st2"><div class="ld"><b>Sneha Reddy</b><small>Green Meadows · Instagram · 2 days ago</small></div><div class="chips2"><span class="on">📍 Expected site visit</span><span>👍 Interested</span><span>⏰ Call back later</span><span>💸 Out of budget</span><span>🤝 Channel partner</span><span>📵 Not answering</span></div></div></div>
 <h3>Every lead, every call, tracked</h3><p>Mark how each call went: interested, site visit, call back later, out of budget, channel partner and more. Filter by date or feedback and never lose a buyer.</p></div>
 </div>
 <p class="fine" style="text-align:center">Sample project, names and numbers shown.</p>
 </div></section>
 
+<div class="tw"><div class="tape red" aria-hidden="true"><div class="tr"><span>Plots</span><span>Villas</span><span>Flats</span><span>Farm land</span><span>Gated communities</span><span>Commercial</span><span>Ventures</span><span>Apartments</span><span>Plots</span><span>Villas</span><span>Flats</span><span>Farm land</span><span>Gated communities</span><span>Commercial</span><span>Ventures</span><span>Apartments</span><span>Plots</span><span>Villas</span><span>Flats</span><span>Farm land</span><span>Gated communities</span><span>Commercial</span><span>Ventures</span><span>Apartments</span><span>Plots</span><span>Villas</span><span>Flats</span><span>Farm land</span><span>Gated communities</span><span>Commercial</span><span>Ventures</span><span>Apartments</span></div></div></div>
 <section class="band" id="how"><div class="wrap">
 <div class="narrow rv"><span class="kick">How it works</span><h2>Live in four steps, from your phone</h2></div>
 <div class="steps" id="steps"></div>
@@ -353,7 +478,7 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--mute);font-size:
 <section class="band" id="pricing"><div class="wrap">
 <div class="narrow rv"><span class="kick">Pricing</span><h2>See your bill before you spend a rupee</h2><p class="lead">Pick a daily budget and the number of days. Nothing else is added.</p></div>
 <div class="calc">
-<div class="panel rv">
+<div class="panel rv fx">
 <label class="lb" for="daily">Daily budget <output id="dOut">₹500</output></label>
 <input type="range" id="daily" min="500" max="10000" step="100" value="500">
 <div class="chips" id="dChips"></div>
@@ -433,6 +558,7 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--mute);font-size:
 </div></section>
 
 <section class="band alt" style="padding-top:0"><div class="wrap final rv">
+<div class="rings"><i></i><i></i><i></i></div>
 <h2>Your next buyer is already scrolling Instagram</h2>
 <p class="lead">LEADer by Digital Win: Meta ads + CRM in a single app. Your first campaign is ₹1,050, all-in.</p>
 <div class="ctas" style="justify-content:center"><a class="btn pri" href="https://leader-production-a37cd995.up.railway.app">Start with ₹1,000</a><a class="btn sec" href="https://wa.me/919985585558?text=Hi%20Digital%20Win%2C%20I%20want%20to%20know%20about%20LEADer">WhatsApp +91 99855 85558</a></div>
@@ -456,13 +582,13 @@ const toast=()=>{$('toastName').textContent='New lead · '+names[hi%names.length
 setTimeout(toast,900);
 if(!RM)setInterval(()=>{hi++;const im=$('heroScr').children;[...im].forEach((m,k)=>m.style.opacity=k===hi%im.length?1:0);toast()},4200);
 
-$('probs').innerHTML=[['wallet','“Come back with a bigger budget”','Most agencies want large monthly budgets. For one project or a small team, that’s hard to justify.'],['rupee','Fees on top of your ad money','Setup charges, monthly retainers and design fees, so a large part of what you pay never reaches the ad.'],['clock','Leads arrive late, or second-hand','Leads come in a sheet the next day or are forwarded by someone. By then the buyer has spoken to three other agents.'],['eye','No idea what is happening','You can’t see if your ad is live, what it looks like, or what your money is doing.']].map(p=>`<div class="prob rv"><div class="ic">${svg(p[0])}</div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('');
+$('probs').innerHTML=[['wallet','“Come back with a bigger budget”','Most agencies want large monthly budgets. For one project or a small team, that’s hard to justify.'],['rupee','Fees on top of your ad money','Setup charges, monthly retainers and design fees, so a large part of what you pay never reaches the ad.'],['clock','Leads arrive late, or second-hand','Leads come in a sheet the next day or are forwarded by someone. By then the buyer has spoken to three other agents.'],['eye','No idea what is happening','You can’t see if your ad is live, what it looks like, or what your money is doing.']].map(p=>`<div class="prob rv fx"><div class="ic">${svg(p[0])}</div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('');
 
 const opts=[['Big digital agency','No, high minimums','Monthly fees','Yes','Usually a sheet or forward','Separate tool, if any'],['Freelancer','Rarely','Their fee','Sometimes','Depends on the person','No'],['Boosting posts yourself','Yes','None','No, you design it','No lead form, only likes and messages','No'],['LEADer by Digital Win','Yes, ₹500 × 2 days','5% handling only, during the offer','Yes, 3 ready designs or custom ₹299','Instantly, with an alert','Built in, with Friday reminders']];
 const H=['Option','Start with ₹1,000','Extra fees','Ad made for you','Leads on your phone','Follow-up CRM'];
 $('optRows').innerHTML=opts.map((r,i)=>`<tr class="${i===3?'us':''}">${r.map((c,k)=>`<td data-l="${H[k]}" class="${k&&i===3?'y':''}">${c}</td>`).join('')}</tr>`).join('');
 
-$('ans').innerHTML=[['rupee','Any budget works','Start from ₹500 a day for 2 days, and grow when the leads come. No monthly commitment.'],['doc','Your ad, ready in minutes','Upload your brochure. The app fills your project details and gives you three ad designs.'],['list','Ads and CRM together','Every lead arrives in the same app with an alert, ready to call, WhatsApp and follow up.']].map(a=>`<div class="rv"><div class="ic">${svg(a[0])}</div><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
+$('ans').innerHTML=[['rupee','Any budget works','Start from ₹500 a day for 2 days, and grow when the leads come. No monthly commitment.'],['doc','Your ad, ready in minutes','Upload your brochure. The app fills your project details and gives you three ad designs.'],['list','Ads and CRM together','Every lead arrives in the same app with an alert, ready to call, WhatsApp and follow up.']].map(a=>`<div class="rv fx"><div class="ic">${svg(a[0])}</div><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
 
 $('inc').innerHTML=['Your ad shown on Facebook and Instagram to buyers in your chosen area','A ready-made ad design from your brochure, or your own photo or video','A lead form where buyers confirm their phone number with an OTP','Every lead in your app, with call, WhatsApp and follow-up tracking','A Digital Win check of your ad before it goes live'].map(t=>`<li>${svg('check',18)}<span>${t}</span></li>`).join('');
 
@@ -497,8 +623,46 @@ document.querySelector('.ostabs').addEventListener('click',e=>{const b=e.target.
 if(/Android/i.test(navigator.userAgent))setOS('and');
 let sc=0;const cyc=()=>{const vis=[...document.querySelectorAll('.frames:not([hidden])')];vis.forEach(f=>{const fr=[...f.children];fr.forEach((x,k)=>x.classList.toggle('cur',k===sc%fr.length))});sc++};
 cyc();if(!RM)setInterval(cyc,2200);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+/* ---- motion layer ---- */
+const R=document.documentElement,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* split headings into rising words */
+const split=h=>{let n=0;const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ts=[];while(w.nextNode())ts.push(w.currentNode);
+ ts.forEach(t=>{const f=document.createDocumentFragment();t.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(' ');return}
+  const o=document.createElement('span');o.className='wd';const i=document.createElement('i');i.textContent=p;i.style.setProperty('--wd',(.08+n++*.055).toFixed(3)+'s');o.append(i);f.append(o)});t.replaceWith(f)})};
+document.querySelectorAll('.hero h1,.rv h2,.final h2').forEach(split);
+const em=document.querySelector('.hero h1 em');if(em)em.insertAdjacentHTML('beforeend','<svg class="swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C55 2 140 1 197 7"/></svg>');
+document.querySelectorAll('.hero>div:first-child>:not(h1)').forEach((e,i)=>e.style.setProperty('--hd',(.25+i*.15)+'s'));
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+/* reveal with sibling stagger */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.dataset.count)countUp(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.setProperty('--d',(Math.max(0,sib.indexOf(el))%6)*.09+'s');io.observe(el)});
+/* first bill counts up to the total */
+const fb=document.querySelector('#thousand .bill');if(fb&&!RM){fb.dataset.count=1;fb.querySelector('.tot b').textContent='₹0'}
+function countUp(b){const el=b.querySelector('.tot b'),to=1050,t0=performance.now()+1150;const f=x=>{const p=Math.max(0,Math.min(1,(x-t0)/900));el.textContent=inr(to*(1-(1-p)**4));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* scroll: progress bar, nav hide/show, hero parallax */
+const nav=document.querySelector('nav');let ly=scrollY,tk=0;
+const onScroll=()=>{tk=0;const y=scrollY,h=R.scrollHeight-innerHeight;R.style.setProperty('--sp',h>0?(y/h).toFixed(4):0);
+ nav.classList.toggle('up',y>500&&y>ly+4);if(y<ly-4||y<500)nav.classList.remove('up');ly=y;
+ if(!RM&&y<innerHeight*1.2)R.style.setProperty('--sy',(y*.12).toFixed(1))};
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+/* active nav link */
+const links=[...document.querySelectorAll('.navl a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
+if(FINE&&!RM){
+ /* hero: glow follows the cursor, phone tilts, cards float apart */
+ const hd=document.querySelector('header.band'),sh=document.querySelector('.shot');
+ hd.addEventListener('pointermove',e=>{const r=hd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  hd.style.setProperty('--hx',x*100+'%');hd.style.setProperty('--hy',y*100+'%');
+  const px=x*2-1,py=y*2-1;sh.style.setProperty('--px',px.toFixed(3));sh.style.setProperty('--py',py.toFixed(3));sh.style.setProperty('--ry',(px*9).toFixed(2)+'deg');sh.style.setProperty('--rx',(-py*6).toFixed(2)+'deg')});
+ hd.addEventListener('pointerleave',()=>['--px','--py','--ry','--rx'].forEach(k=>sh.style.removeProperty(k)));
+ /* card spotlight */
+ document.querySelectorAll('.fx').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+ /* magnetic buttons */
+ document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*10}px ${((e.clientY-r.top)/r.height-.5)*8}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
+}
+/* CRM mock: call outcomes cycle */
+if(!RM){const ch=[...document.querySelectorAll('.chips2 span')];let ci=0;setInterval(()=>{ci=(ci+1)%ch.length;ch.forEach((c,k)=>c.classList.toggle('on',k===ci))},1700)}
 }
 </script>
 </body>
