@@ -313,6 +313,12 @@ header.band::after{content:"";position:absolute;z-index:-1;width:560px;height:56
 .tape span::after{content:"✦";color:var(--red);font-size:.8em}
 .tape.red span::after{color:#111114}
 @keyframes mq{to{transform:translateX(-50%)}}
+/* floating launch button */
+.fab{position:fixed;right:22px;bottom:22px;z-index:30;opacity:0;pointer-events:none;transform:translateY(20px) scale(.95);transition:opacity .4s,transform .5s cubic-bezier(.2,.75,.15,1),translate .35s}
+.fab.on{opacity:1;pointer-events:auto;transform:none}
+.fab.on{animation:fabp 2.4s ease-out infinite}
+@keyframes fabp{0%{box-shadow:0 8px 24px rgba(232,19,15,.3),0 0 0 0 rgba(232,19,15,.45)}80%,100%{box-shadow:0 8px 24px rgba(232,19,15,.3),0 0 0 14px rgba(232,19,15,0)}}
+@media(max-width:600px){.fab{left:16px;right:16px;bottom:14px}}
 /* card spotlight + lift */
 .fx{position:relative;isolation:isolate}
 .fx::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(232,19,15,.10),transparent 60%);opacity:0;transition:opacity .35s}
@@ -392,7 +398,7 @@ details[open]::details-content{block-size:auto}
 <body>
 <nav><div class="wrap"><a href="#top" aria-label="LEADer home"><img class="lgl" src="img/leader-logo.svg" alt="LEADer"><img class="lgd" src="img/leader-logo-white.svg" alt=""></a>
 <div class="navl"><a href="#problem">The problem</a><a href="#crm">Ads + CRM</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#install">Set up</a><a href="#faq">FAQ</a></div>
-<a class="btn pri" href="https://leader-production-a37cd995.up.railway.app">Start with ₹1,000</a></div></nav>
+<a class="btn pri" href="https://leader-production-a37cd995.up.railway.app/#new">Start with ₹1,000</a></div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
 <div>
@@ -400,7 +406,7 @@ details[open]::details-content{block-size:auto}
 <h1>Run Meta ads and follow up every lead, from <em>₹1,000</em></h1>
 <p class="lead">Most agencies won't run your ads unless you spend big and pay a monthly fee, and then you track leads in a notebook. LEADer by Digital Win puts Facebook and Instagram lead ads and a lead CRM in one app, starting with ₹500 a day for 2 days.</p>
 <ul class="ticks" id="ticks"></ul>
-<div class="ctas"><a class="btn pri" href="https://leader-production-a37cd995.up.railway.app">Start your first campaign</a><a class="btn sec" href="https://wa.me/919985585558?text=Hi%20Digital%20Win%2C%20I%20want%20to%20know%20about%20LEADer">Talk to us on WhatsApp</a></div>
+<div class="ctas"><a class="btn pri" href="https://leader-production-a37cd995.up.railway.app/#new">Launch your campaign <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn sec" href="https://wa.me/919985585558?text=Hi%20Digital%20Win%2C%20I%20want%20to%20know%20about%20LEADer">Talk to us on WhatsApp</a></div>
 <p class="fine">WhatsApp: +91 99855 85558</p>
 </div>
 <div class="shot" aria-hidden="true">
@@ -468,6 +474,7 @@ details[open]::details-content{block-size:auto}
 <section class="band" id="how"><div class="wrap">
 <div class="narrow rv"><span class="kick">How it works</span><h2>Live in four steps, from your phone</h2></div>
 <div class="steps" id="steps"></div>
+<div class="ctas rv" style="justify-content:center"><a class="btn pri" href="https://leader-production-a37cd995.up.railway.app/#new">Launch your campaign <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -493,6 +500,7 @@ details[open]::details-content{block-size:auto}
 <div class="row"><span>Handling (5%)</span><b id="bHand">₹50</b></div>
 <div class="row" id="bDes" hidden><span>Custom design</span><b>₹299</b></div>
 <div class="tot"><span>You pay</span><b id="bTot">₹1,050</b></div>
+<a class="btn pri" style="width:100%;margin-top:20px" href="https://leader-production-a37cd995.up.railway.app/#new">Launch your campaign <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <p class="fine">Pay by UPI after you send the campaign. Ads go live once Digital Win confirms payment and checks the ad.</p>
 </div></div>
 </div></section>
@@ -561,9 +569,10 @@ details[open]::details-content{block-size:auto}
 <div class="rings"><i></i><i></i><i></i></div>
 <h2>Your next buyer is already scrolling Instagram</h2>
 <p class="lead">LEADer by Digital Win: Meta ads + CRM in a single app. Your first campaign is ₹1,050, all-in.</p>
-<div class="ctas" style="justify-content:center"><a class="btn pri" href="https://leader-production-a37cd995.up.railway.app">Start with ₹1,000</a><a class="btn sec" href="https://wa.me/919985585558?text=Hi%20Digital%20Win%2C%20I%20want%20to%20know%20about%20LEADer">WhatsApp +91 99855 85558</a></div>
+<div class="ctas" style="justify-content:center"><a class="btn pri" href="https://leader-production-a37cd995.up.railway.app/#new">Launch your campaign <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn sec" href="https://leader-production-a37cd995.up.railway.app/#new">Start with ₹1,000</a><a class="btn sec" href="https://wa.me/919985585558?text=Hi%20Digital%20Win%2C%20I%20want%20to%20know%20about%20LEADer">WhatsApp +91 99855 85558</a></div>
 </div></section>
 
+<a class="btn pri fab" id="fab" href="https://leader-production-a37cd995.up.railway.app/#new">Launch your campaign <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <footer>LEADer is a product of Digital Win Technologies Pvt Ltd, Hyderabad · <a href="https://digitalwin.in">digitalwin.in</a> · App screens show a sample project.</footer>
 
 <script>
@@ -661,6 +670,10 @@ if(FINE&&!RM){
  /* magnetic buttons */
  document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*10}px ${((e.clientY-r.top)/r.height-.5)*8}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
 }
+/* floating launch: show after the hero, hide near the final call */
+const fab=$('fab'),fin=document.querySelector('.final');let finVis=false;
+new IntersectionObserver(es=>{finVis=es[0].isIntersecting;fabT()}).observe(fin);
+const fabT=()=>fab.classList.toggle('on',scrollY>innerHeight*.8&&!finVis);addEventListener('scroll',fabT,{passive:true});fabT();
 /* CRM mock: call outcomes cycle */
 if(!RM){const ch=[...document.querySelectorAll('.chips2 span')];let ci=0;setInterval(()=>{ci=(ci+1)%ch.length;ch.forEach((c,k)=>c.classList.toggle('on',k===ci))},1700)}
 }
